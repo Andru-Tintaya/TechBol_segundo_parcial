@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Listado de Clientes</h2>
+    <a href="{{ url_for('cliente.create') }}" class="btn btn-info">+ Registrar Cliente</a>
+</div>
+<div class="card p-3 bg-dark border-secondary shadow-sm">
+    <table class="table table-dark table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>Teléfono de Contacto</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in clientes %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.nombre }}</td>
+                <td>{{ c.telefono if c.telefono else 'Sin número' }}</td>
+                <td>
+                    <a href="{{ url_for('cliente.edit', id=c.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <a href="{{ url_for('cliente.delete', id=c.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar cliente? Se borrarán sus pedidos asociados.')">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted">No existen clientes registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

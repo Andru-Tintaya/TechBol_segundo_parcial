@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Catálogo de Productos</h2>
+    <a href="{{ url_for('producto.create') }}" class="btn btn-info">+ Agregar Producto</a>
+</div>
+<div class="card p-3 bg-dark border-secondary shadow-sm">
+    <table class="table table-dark table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Artículo</th>
+                <th>Precio Unitario</th>
+                <th>Stock Disponible</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in productos %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.nombre }}</td>
+                <td class="text-success">Bs. {{ p.precio }}</td>
+                <td><span class="badge bg-secondary">{{ p.stock }} u.</span></td>
+                <td>
+                    <a href="{{ url_for('producto.edit', id=p.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <a href="{{ url_for('producto.delete', id=p.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro de remover este producto?')">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted">No hay productos en inventario.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+venv/
+ENV/
+env/
+
+instance/
+*.db
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.密/
+
+.vscode/
+.idea/
